@@ -2,15 +2,31 @@
 *.o
 *.exe
 *.out
-algorithmA/search13_bit2_forbid2
+search13_bit2_forbid2
+search13_dyna2_forbid2
+search13_forbid61
 estimates/knuth_A_*
 estimates/knuth_B_*
+
+# Output of the programs
+# (the search programs append to these logs in the directory where they run)
+search13_bit2_forbid2_log.txt
+search13_dyna2_forbid_log.txt
+estimates/out_A_*.txt
+estimates/out_B_*.txt
 
 # Python
 __pycache__/
 *.pyc
+.venv/
+venv/
 
 # Files created when copying from Windows to WSL, editors, OS
 *:Zone.Identifier
+desktop.ini
+Thumbs.db
 .vscode/
+.idea/
+*.swp
+*~
 .DS_Store
