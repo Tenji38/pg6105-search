@@ -1,0 +1,16 @@
+# Compiled programs
+*.o
+*.exe
+*.out
+algorithmA/search13_bit2_forbid2
+estimates/knuth_A_*
+estimates/knuth_B_*
+
+# Python
+__pycache__/
+*.pyc
+
+# Files created when copying from Windows to WSL, editors, OS
+*:Zone.Identifier
+.vscode/
+.DS_Store
