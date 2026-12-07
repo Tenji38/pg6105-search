@@ -10,6 +10,7 @@ search for the 143 lines.
 
 | Directory | Contents | Paper |
 |---|---|---|
+| `basic/` | Basic search with (6,1) forbidden | Table 2, Section 5 |
 | `algorithmA/` | Search algorithm A | Table 2 |
 | `algorithmB/` | Search algorithm B | Table 2 |
 | `estimates/` | Knuth's estimates of the search size | Table 3, Section 6 |
@@ -17,6 +18,31 @@ search for the 143 lines.
 
 Relation codes: 8 = (2,2,2,1), 9 = (4,2,1), 10 = (3,3,1), 11 = (6,1),
 12 = (3,2,2), 13 = (5,2), 14 = (4,3), 15 = (7).
+
+## Basic search
+
+`basic/search13_forbid61.c`
+
+Compile:
+
+    gcc -O3 -march=native -o search13_forbid61 search13_forbid61.c
+
+The relation (6,1) is forbidden in the program; there is no compile-time
+option. Only the first line L0 is fixed, and the blocks are filled in a fixed
+order without forward checking. The program needs less than 10 MB of memory
+and prints to the screen only.
+
+The program also counts how many times the 11 lines through the point 01
+were completed. These are the one-factorizations of K12 classified in
+Section 5 of the paper.
+
+Result (Intel Core i7-1165G7, WSL 2 (Ubuntu 20.04), GCC 14.3.0, one thread):
+
+| Forbidden | Result | Recursive calls | Max. lines | Time (s) |
+|---|---|---|---|---|
+| (6,1) | no solution | 2,782,441 | 19 | 268 |
+
+The 11 lines through 01 were completed 26,112 times.
 
 ## Algorithm A
 
@@ -33,9 +59,11 @@ The forbidden relations are set at compile time (default: code 9 = (4,2,1)):
 The program needs about 2.5 GB of memory. The output is also appended to
 `search13_bit2_forbid2_log.txt`.
 
-Result with (4,2,1) forbidden: no solution, 48,388,599,531 recursive calls,
-at most 23 lines. Intel Core i7-1165G7, WSL 2 (Ubuntu 20.04), GCC 14.3.0,
-one thread, 162,118 s.
+Result (Intel Core i7-1165G7, WSL 2 (Ubuntu 20.04), GCC 14.3.0, one thread):
+
+| Forbidden | Result | Recursive calls | Max. lines | Time (s) |
+|---|---|---|---|---|
+| (4,2,1) | no solution | 48,388,599,531 | 23 | 162,118 |
 
 ## Algorithm B
 
