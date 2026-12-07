@@ -102,8 +102,11 @@ fixed. Each probe repeats the node generation of the search program.
 
 This builds one program for each forbidden relation, runs them one after
 another (about 70 minutes), and prints the table with
-`summarize_estimates.py`. It needs GCC 14 or later, OpenMP, an x86-64 CPU,
-and about 4 GB of memory.
+`summarize_estimates.py`. It needs GCC 14 or later, OpenMP, an x86-64 CPU
+with SSSE3, and about 4 GB of memory. If `gcc` is older, set the compiler
+with `CC`, for example `CC=gcc-14 bash run_estimates.sh`. The number of
+threads and the probe times can be changed with `THREADS` (default 2) and
+`SCALE` (default 1).
 
 The probes are split into ten batches. If the largest and the smallest batch
 means differ by more than a factor of 2, the estimate is marked. The
