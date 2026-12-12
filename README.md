@@ -112,6 +112,13 @@ The probes are split into ten batches. If the largest and the smallest batch
 means differ by more than a factor of 2, the estimate is marked. The
 estimates are random, so repeated runs give slightly different values.
 
+`knuth_A.c` and `knuth_B.c` are the files that produced the outputs in
+`results/estimates/` (Table 3). Their header comments still use the names of
+the files during development (`knuth_time_A_v1_20261126.c`,
+`knuth_time_B_v1_20261126.c`); use `run_estimates.sh` to build and run them.
+The programs also append their output to `kAt_log.txt` and `knuthB_log.txt`.
+`knuth_A.c` assumes that (6,1) is not forbidden, since L1 is fixed.
+
 ## Linear programming bound
 
 `lp/delsarte_lp.py` builds the association scheme of the perfect matchings
