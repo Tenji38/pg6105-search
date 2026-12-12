@@ -1,7 +1,7 @@
 # pg6105-search
 
-Programs for the paper "On the geometricity of the complement of the
-triangular graph T(14)" (in preparation).
+Programs for the paper "Pairs of lines in a hypothetical partial geometry
+pg(6,10,5)" (in preparation).
 
 The points of a pg(6,10,5) are the 91 edges of K14 and the lines are 143
 perfect matchings of K14. The relation of two lines is the cycle type of
