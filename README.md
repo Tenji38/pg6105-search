@@ -14,7 +14,10 @@ search for the 143 lines.
 | `algorithmA/` | Search algorithm A | Table 2 |
 | `algorithmB/` | Search algorithm B | Table 2 |
 | `estimates/` | Knuth's estimates of the search size | Table 3, Section 6 |
+| `nauty/` | One-factorizations of K12 without pairs of type 4 | Section 5 |
 | `lp/` | Delsarte's linear programming bound | Proposition 6.1 |
+| `logs/` | Output of the runs in Table 2 | Table 2 |
+| `results/` | Output of the other computations | Table 3, Section 5, Proposition 6.1 |
 
 Relation codes: 8 = (2,2,2,1), 9 = (4,2,1), 10 = (3,3,1), 11 = (6,1),
 12 = (3,2,2), 13 = (5,2), 14 = (4,3), 15 = (7).
@@ -34,7 +37,7 @@ and prints to the screen only.
 
 The program also counts how many times the 11 lines through the point 01
 were completed. These are the one-factorizations of K12 classified in
-Section 5 of the paper.
+Section 5 of the paper (see "One-factorizations of K12" below).
 
 Result (Intel Core i7-1165G7, WSL 2 (Ubuntu 20.04), GCC 14.3.0, one thread):
 
@@ -91,6 +94,25 @@ Results (Intel Core i7-1165G7, WSL 2 (Ubuntu 20.04), GCC 14.3.0, one thread):
 | (4,2,1) | no solution | 28,478,730,115 | 23 | 199,643 |
 | (7) | no solution | 488,152,567 | 9 | 17,800 |
 
+## Logs of the searches
+
+`logs/` contains the complete output of the runs in Table 2 of the paper,
+as written by the programs above. `basic_forbid61_log.txt` was saved through
+Windows, so its line endings are CRLF and the spaces at the ends of the lines
+were removed; otherwise it is the output of the program.
+
+| File | Program | Forbidden | Table 2 |
+|---|---|---|---|
+| `basic_forbid61_log.txt` | basic search | (6,1) | first row |
+| `algorithmA_forbid421_log.txt` | Algorithm A | (4,2,1) | second row |
+| `algorithmB_forbid7_forbid421_log.txt` | Algorithm B | (7), then (4,2,1) (two runs) | fourth and third rows |
+
+Each log ends with the total number of recursive calls and the total time.
+The periodic lines show the current branch (the candidate chosen in each
+block) every 100,000 calls (basic search), 10,000,000 calls (Algorithm A), and
+1,000,000 calls (Algorithm B), so a new run can be compared with a log at the
+same number of calls.
+
 ## Estimates of the search size
 
 `estimates/knuth_A.c` and `estimates/knuth_B.c` estimate the number of
@@ -112,12 +134,58 @@ The probes are split into ten batches. If the largest and the smallest batch
 means differ by more than a factor of 2, the estimate is marked. The
 estimates are random, so repeated runs give slightly different values.
 
-`knuth_A.c` and `knuth_B.c` are the files that produced the outputs in
-`results/estimates/` (Table 3). Their header comments still use the names of
-the files during development (`knuth_time_A_v1_20261126.c`,
-`knuth_time_B_v1_20261126.c`); use `run_estimates.sh` to build and run them.
-The programs also append their output to `kAt_log.txt` and `knuthB_log.txt`.
-`knuth_A.c` assumes that (6,1) is not forbidden, since L1 is fixed.
+`knuth_A.c` and `knuth_B.c` are the files that produced the results in
+`results/estimates/`. Some details of these files are left from their
+development:
+
+- The header comments give the file names used during development
+  (`knuth_time_A_v1_20261126.c`, `knuth_time_B_v1_20261126.c`) and old build
+  commands. Use `run_estimates.sh` instead.
+- The programs also append the first lines of their output to
+  `kAt_log.txt` and `knuthB_log.txt`.
+- In the output of `knuth_B.c`, the time is measured on the computer that
+  runs the program; the label "(sandbox-equivalent single node work)" has no
+  meaning. The line starting with `depth11` shows `-nan` if no probe reaches
+  the 11th line, as with (7) forbidden.
+- `knuth_A.c` fixes L1 in relation (6,1) with L0, so it cannot be used with
+  code 11. (`run_estimates.sh` does not use code 11.)
+
+## One-factorizations of K12
+
+The 11 lines through 01 completed by the basic search give one-factorizations
+of K12 on the vertices 2,...,D that contain the one-factor
+{23,45,67,89,AB,CD} and have no two factors whose union is a Hamiltonian
+cycle (pairs of type 4).
+
+`nauty/search13_forbid61_dump.c` is `basic/search13_forbid61.c` with one
+addition: each time the 11 lines through 01 are completed, it writes them to
+a file. The search is unchanged, and the program prints the same output as
+the basic search (2,782,441 calls, 26,112 completions).
+
+    cd nauty
+    gcc -O3 -march=native -o search13_forbid61_dump search13_forbid61_dump.c
+    ./search13_forbid61_dump pencil01.txt > search13_forbid61_dump_output.txt
+
+This takes about 5 minutes and writes `pencil01.txt` (26,112 lines, about
+6 MB). Each line is one completion, written as 77 edges in hexadecimal
+(11 lines of 7 edges, for example `01 23 45 67 89 AB CD 01 24 ...`).
+
+`nauty/k12_type4free_nauty.py` classifies these one-factorizations up to
+isomorphism with nauty and describes each class. With `--input`, it reads
+the file written by the search. Without it, it enumerates the
+one-factorizations itself, independently of the search.
+
+    pip install pynauty
+    python3 k12_type4free_nauty.py --input pencil01.txt
+    python3 k12_type4free_nauty.py
+
+Expected output (both runs): 26,112 one-factorizations in two classes, and
+the size of each class is 12!/(945 |Aut|). The class with an automorphism
+group of order 660 has 768 members; the group is doubly transitive on the
+vertices, and the union of any two factors is two cycles of length 6. The
+class with an automorphism group of order 20 has 25,344 members; the orbits
+of the group on the vertices have sizes 1, 1, 5, 5. Each run takes one or
+two minutes.
 
 ## Linear programming bound
 
@@ -125,16 +193,43 @@ The programs also append their output to `kAt_log.txt` and `knuthB_log.txt`.
 of K14, computes its eigenvalues, and solves Delsarte's linear program for
 the lines of a pg(6,10,5).
 
-    pip install numpy scipy
+    pip install numpy scipy    (SciPy 1.7 or later)
     python3 lp/delsarte_lp.py
 
-Expected output: the bound is 143; it stays 143 if any one of a(6,1),
-a(4,2,1), a(7) is set to 0; it is 127.523810 if all three are 0.
+Expected output: the bound is 143; it stays 143 if any one or any two of
+a(6,1), a(4,2,1), a(7) are set to 0, and if any one of the other five
+variables is set to 0; it is 2678/21 = 127.523810 if a(6,1), a(4,2,1), a(7)
+are all 0. These values are checked in exact arithmetic with rational primal
+and dual solutions. The program also checks a certificate for the bound 143:
+the inequalities of the eigenspaces of dimensions 77, 637, and 1365, with the
+multipliers 649/27, 1040/27, and 715/9, add up to 142 - (sum of all a) >= 0.
 The program stops with an error if a linear program is not solved to
 optimality. The run takes a few seconds.
 
 Tested with Python 3.8.10, NumPy 1.24.4, and SciPy 1.10.1 on WSL 2
 (Ubuntu 20.04).
+
+## Results
+
+`results/` contains the output of the computations other than the searches
+in Table 2, run on the computer of Table 2 (Intel Core i7-1165G7,
+WSL 2 (Ubuntu 20.04)).
+
+| File | Command | Paper |
+|---|---|---|
+| `results/estimates/out_A_<code>.txt`, `out_B_<code>.txt` | `bash run_estimates.sh` | Table 3 |
+| `results/estimates/run_estimates_output.txt` | `bash run_estimates.sh` (screen output) | Table 3 |
+| `results/nauty/search13_forbid61_dump_output.txt` | `./search13_forbid61_dump pencil01.txt` | Section 5 |
+| `results/nauty/k12_type4free_nauty_input_output.txt` | `python3 k12_type4free_nauty.py --input pencil01.txt` | Section 5 |
+| `results/nauty/k12_type4free_nauty_output.txt` | `python3 k12_type4free_nauty.py` | Section 5 |
+| `results/lp/delsarte_lp_output.txt` | `python3 lp/delsarte_lp.py` | Proposition 6.1 |
+
+In `out_A_<code>.txt` and `out_B_<code>.txt`, `<code>` is the relation code
+of the forbidden relation (0: none). Software: GCC 14.3.0; Python 3.8.10 with
+NumPy 1.24.4, SciPy 1.10.1, and pynauty 2.8.8.1. The times in the output
+depend on the computer, and the estimates are random.
+`results/lp/delsarte_lp_output.txt` was saved through Windows and has CRLF
+line endings.
 
 ## License
 
