@@ -7,6 +7,7 @@ search13_dyna2_forbid2
 search13_forbid61
 estimates/knuth_A_*
 estimates/knuth_B_*
+search13_forbid61_dump
 
 # Output of the programs
 # (the search programs append to these logs in the directory where they run)
@@ -34,3 +35,8 @@ Thumbs.db
 # Logs written by the estimation programs
 estimates/kAt_log.txt
 estimates/knuthB_log.txt
+
+# Input file for nauty/k12_type4free_nauty.py --input
+# (written by nauty/search13_forbid61_dump in about 5 minutes; about 6 MB)
+nauty/pencil01.txt
+
