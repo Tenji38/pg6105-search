@@ -1,0 +1,93 @@
+new record! count: 1 (depth: 1 rec: 2)   0,  16,
+  time 0 s
+new record! count: 2 (depth: 2 rec: 3)   0,  16,  32,
+  time 0 s
+new record! count: 4 (depth: 3 rec: 4)   0,  16,  35, 232,
+  time 0 s
+new record! count: 5 (depth: 4 rec: 5)   0,  16,  35, 232, 277,
+  time 0 s
+new record! count: 6 (depth: 5 rec: 6)   0,  16,  35, 232, 277, 554,
+  time 0 s
+new record! count: 14 (depth: 6 rec: 7)   0,  16,  35, 235, 277, 508, 911,
+  time 0 s
+new record! count: 17 (depth: 7 rec: 8)   0,  16,  35, 235, 277, 659, 911, 605,
+  time 0 s
+new record! count: 978 (depth: 8 rec: 9)   0,  16,  52, 773, 923, 437, 509, 662, 734,
+  time 0 s
+new record! count: 1064 (depth: 9 rec: 10)   0,  16,  53, 230, 247, 554, 671, 602, 515, 926,
+  time 0 s
+new record! count: 1065 (depth: 10 rec: 11)   0,  16,  53, 230, 247, 554, 671, 602, 515, 926, 937,
+  time 0 s
+new record! count: 1066 (depth: 11 rec: 12)   0,  16,  53, 230, 247, 554, 671, 602, 515, 926, 937,  88,
+  time 0 s
+new record! count: 1067 (depth: 12 rec: 13)   0,  16,  53, 230, 247, 554, 671, 602, 515, 926, 937,  88,  67,
+  time 0 s
+new record! count: 1068 (depth: 13 rec: 14)   0,  16,  53, 230, 247, 554, 671, 602, 515, 926, 937,  88,  67,  32,
+  time 0 s
+new record! count: 1069 (depth: 14 rec: 15)   0,  16,  53, 230, 247, 554, 671, 602, 515, 926, 937,  88,  67,  32, 275,
+  time 0 s
+new record! count: 1070 (depth: 15 rec: 16)   0,  16,  53, 230, 247, 554, 671, 602, 515, 926, 937,  88,  67,  32, 275, 256,
+  time 0 s
+new record! count: 1242 (depth: 16 rec: 17)   0,  16,  53, 274, 257, 674, 551, 512, 605, 898, 911,  88,  67,  32, 229, 248, 449,
+  time 0 s
+count: 100000 (depth: 5 rec: 17)   0,  24, 594,  10, 692, 440,
+  time 10 s
+count: 200000 (depth: 5 rec: 17)   0,  35, 104, 383, 664, 451,
+  time 20 s
+count: 300000 (depth: 6 rec: 17)   0,  49,  73, 367, 679, 298, 871,
+  time 31 s
+new record! count: 331306 (depth: 17 rec: 18)   0,  52, 193, 104, 383, 524, 367, 753, 876, 783, 690,  31, 191,  98, 163, 494, 397, 520,
+  time 34 s
+new record! count: 331307 (depth: 18 rec: 19)   0,  52, 193, 104, 383, 524, 367, 753, 876, 783, 690,  31, 191,  98, 163, 494, 397, 520, 855,
+  time 34 s
+count: 400000 (depth: 6 rec: 19)   0,  59,  65, 724, 332, 796, 605,
+  time 41 s
+count: 500000 (depth: 6 rec: 19)   0,  70,  31, 803, 575, 919, 661,
+  time 52 s
+count: 600000 (depth: 5 rec: 19)   0,  83,  58, 419, 436, 277,
+  time 62 s
+count: 700000 (depth: 7 rec: 19)   0,  93,  62, 311, 271, 469, 508, 685,
+  time 73 s
+count: 800000 (depth: 6 rec: 19)   0, 104, 603,  32, 238, 901, 814,
+  time 83 s
+count: 900000 (depth: 12 rec: 19)   0, 118, 219, 110,   7, 793, 488, 715, 728, 929, 584, 107, 213,
+  time 92 s
+count: 1000000 (depth: 4 rec: 19)   0, 193, 606, 873, 680,
+  time 102 s
+count: 1100000 (depth: 3 rec: 19)   0, 219, 834, 613,
+  time 111 s
+count: 1200000 (depth: 6 rec: 19)   0, 263, 833, 387, 504,  35, 144,
+  time 120 s
+count: 1300000 (depth: 5 rec: 19)   0, 332, 136, 565, 764, 877,
+  time 130 s
+count: 1400000 (depth: 6 rec: 19)   0, 357, 532, 253, 805, 707, 142,
+  time 139 s
+count: 1500000 (depth: 5 rec: 19)   0, 412, 838, 292, 242, 121,
+  time 148 s
+count: 1600000 (depth: 7 rec: 19)   0, 458, 355, 881, 109,  42, 814, 719,
+  time 157 s
+count: 1700000 (depth: 5 rec: 19)   0, 494,  31, 260, 277, 202,
+  time 166 s
+count: 1800000 (depth: 7 rec: 19)   0, 548, 834,  52, 237, 144, 671, 602,
+  time 176 s
+count: 1900000 (depth: 5 rec: 19)   0, 593, 352, 275, 314, 796,
+  time 185 s
+count: 2000000 (depth: 6 rec: 19)   0, 618, 686, 277, 304, 499, 444,
+  time 196 s
+count: 2100000 (depth: 13 rec: 19)   0, 689, 242, 419, 157, 451, 592, 297,  23, 898, 865, 645, 139,  84,
+  time 205 s
+count: 2200000 (depth: 14 rec: 19)   0, 702, 220, 604, 519, 139, 811, 888, 464, 278, 103, 652, 883, 801, 119,
+  time 214 s
+count: 2300000 (depth: 3 rec: 19)   0, 763, 353, 472,
+  time 224 s
+count: 2400000 (depth: 13 rec: 19)   0, 813, 726,  89, 575, 478, 454, 377, 112, 892, 301, 824,  63, 927,
+  time 233 s
+count: 2500000 (depth: 7 rec: 19)   0, 837, 118, 172, 896,  34, 411, 605,
+  time 242 s
+count: 2600000 (depth: 5 rec: 19)   0, 892,  68, 241, 208, 277,
+  time 251 s
+count: 2700000 (depth: 5 rec: 19)   0, 937, 298, 137, 262,  34,
+  time 261 s
+Total search calls: 2782441
+total time 268 s
+(max lines: 19, solutions: 0, times 11 lines through 01 were chosen: 26112) 
