@@ -30,3 +30,7 @@ Thumbs.db
 *.swp
 *~
 .DS_Store
+
+# Logs written by the estimation programs
+estimates/kAt_log.txt
+estimates/knuthB_log.txt
