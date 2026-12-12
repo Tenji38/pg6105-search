@@ -90,4 +90,4 @@ count: 2700000 (depth: 5 rec: 19)   0, 937, 298, 137, 262,  34,
   time 261 s
 Total search calls: 2782441
 total time 268 s
-(max lines: 19, solutions: 0, times 11 lines through 01 were chosen: 26112) 
+(max lines: 19, solutions: 0, times 11 lines through 01 were chosen: 26112)
