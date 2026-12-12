@@ -231,6 +231,20 @@ depend on the computer, and the estimates are random.
 `results/lp/delsarte_lp_output.txt` was saved through Windows and has CRLF
 line endings.
 
+## Use of generative AI
+
+The author designed the basic search and wrote `basic/search13_forbid61.c`;
+its output was later changed with Claude (Anthropic). Algorithm A was
+developed with Gemini (Google): Gemini proposed the use of forward checking
+and rewrote the basic search with bit operations, and the fixing of L1 is due
+to the author. The author designed Algorithm B and wrote a detailed
+specification of it, from which Gemini wrote
+`algorithmB/search13_dyna2_forbid2.c`. The author revised the programs of
+Algorithms A and B several times. The other programs and scripts
+(`estimates/`, `nauty/`, `lp/`) and this README were written with Claude.
+Several versions of both tools were used. The author ran all computations
+and checked the results as described in Section 5 of the paper.
+
 ## License
 
 MIT License (see `LICENSE`).
