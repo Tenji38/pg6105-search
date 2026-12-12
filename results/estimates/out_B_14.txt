@@ -1,0 +1,13 @@
+===== start 2026-12-07 15:22:23 =====
+forbidden relations: 14=(4,3)
+L_1 = #124 (relation code 11 with L_0)
+relcode check: 0 mismatches in 2000000 random pairs
+tsc 2.8032e+09 Hz
+probes 117679
+calls: mean 7.7967e+19 se 1.67e+18 (mean log10 19.30, max 5.096e+22)
+time : mean 7.8943e+14 s (sandbox-equivalent single node work) se 2.22e+13 s
+batch calls: 7.14e+19 7.88e+19 7.52e+19 7.72e+19 9.33e+19 8.39e+19 7.60e+19 6.94e+19 8.21e+19 7.24e+19
+batch time : 6.95e+14 8.44e+14 7.33e+14 7.68e+14 9.41e+14 9.03e+14 7.93e+14 6.89e+14 8.09e+14 7.19e+14
+depth11 nodes 4.4087e+11, classes(S12, |Aut|=1) 5.2582e+08, ratio 838.4, mean h 35.34
+with S12 rejection at depth 11: calls 9.2762e+16, time 9.4153e+11 s
+leaf hist: 7:2 8:671 15:150 16:21157 17:69146 18:21298 19:2383 20:70 21:1 22:375 23:1750 24:647 25:29

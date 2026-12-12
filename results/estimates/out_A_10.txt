@@ -1,0 +1,12 @@
+===== start 2026-12-07 15:10:25 =====
+forbidden relations: 10=(3,3,1)
+relcode check: 0 mismatches in 2000000 random pairs
+tsc 2.8032e+09 Hz
+probes 379208
+calls: mean 1.6742e+19 se 3.25e+18 (mean log10 10.94, max 7.076e+23)
+time : mean 8.0714e+13 s se 1.64e+13 s
+batch calls: 1.69e+19 9.91e+18 1.36e+19 2.51e+19 2.58e+19 1.11e+19 7.71e+18 3.39e+19 9.67e+18 1.37e+19
+batch time : 7.75e+13 4.45e+13 6.54e+13 1.10e+14 1.30e+14 4.73e+13 3.66e+13 1.92e+14 4.51e+13 5.93e+13
+depth11 nodes 5.1570e+08, classes(S12, |Aut|=1) 5.3722e+05, ratio 959.9, mean h 40.31
+with S12 rejection at depth 11: calls 1.7525e+16, time 8.4528e+10 s
+leaf hist: 6:3 7:64951 8:229686 9:22804 16:2725 17:41133 18:16513 19:1200 20:77 25:13 26:80 27:20 28:3

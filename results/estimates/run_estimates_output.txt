@@ -1,0 +1,31 @@
+running knuth_A_9 (probe time 240 s, 2 threads)
+running knuth_B_9 (probe time 240 s, 2 threads)
+running knuth_A_15 (probe time 180 s, 2 threads)
+running knuth_B_15 (probe time 180 s, 2 threads)
+running knuth_A_13 (probe time 180 s, 2 threads)
+running knuth_B_13 (probe time 180 s, 2 threads)
+running knuth_A_10 (probe time 180 s, 2 threads)
+running knuth_B_10 (probe time 180 s, 2 threads)
+running knuth_A_14 (probe time 180 s, 2 threads)
+running knuth_B_14 (probe time 180 s, 2 threads)
+running knuth_A_12 (probe time 180 s, 2 threads)
+running knuth_B_12 (probe time 180 s, 2 threads)
+running knuth_A_8 (probe time 180 s, 2 threads)
+running knuth_B_8 (probe time 180 s, 2 threads)
+running knuth_A_0 (probe time 300 s, 2 threads)
+running knuth_B_0 (probe time 300 s, 2 threads)
+ratio estimate/actual, A (4,2,1): 1.018
+ratio estimate/actual, B (4,2,1): 1.030
+ratio estimate/actual, B (7): 1.001
+
+forbidden  | A estimate    probes spread | B estimate    probes spread
+(4,2,1)    | 4.9e+10       879945   1.23 | 2.9e+10       406149   1.30
+(7)        | 2.9e+11       262834   1.01 | 4.9e+08       162149   1.01
+(5,2)      | 1.8e+19       216551   1.03 | 3.3e+18       127913   1.05
+(3,3,1)    | 1.7e+19 +     379208   4.40 | 8.8e+18 +     204894   5.21
+(4,3)      | 2.2e+20       202712   1.07 | 7.8e+19       117679   1.34
+(3,2,2)    | 2.8e+28       156152   1.22 | 2.5e+27 +      93765   2.53
+(2,2,2,1)  | 2.3e+29 +     164955   3.80 | 3.2e+28 +      92834   2.22
+none       | 1.3e+33 +     236829   4.64 | 6.6e+31 +     127668   2.61
+
++ : max/min of the ten batch means > 2 (marked with a dagger in the paper)
