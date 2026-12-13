@@ -13,6 +13,7 @@ search for the 143 lines.
 | `basic/` | Basic search with (6,1) forbidden | Table 2, Section 5 |
 | `algorithmA/` | Search algorithm A | Table 2 |
 | `algorithmB/` | Search algorithm B | Table 2 |
+| `check/` | Check of the compatibility tables of algorithms A and B | Table 2 |
 | `estimates/` | Knuth's estimates of the search size | Table 3, Section 6 |
 | `nauty/` | One-factorizations of K12 without pairs of type 4 | Section 5 |
 | `lp/` | Delsarte's linear programming bound | Proposition 6.1 |
@@ -93,6 +94,55 @@ Results (Intel Core i7-1165G7, WSL 2 (Ubuntu 20.04), GCC 14.3.0, one thread):
 |---|---|---|---|---|
 | (4,2,1) | no solution | 28,478,730,115 | 23 | 199,643 |
 | (7) | no solution | 488,152,567 | 9 | 17,800 |
+
+## Check of the compatibility tables
+
+Algorithms A and B build their compatibility tables in the same way, so an
+error there would affect both searches. The programs in `check/` check every
+entry of these tables independently.
+
+`check/make_checks.py` makes `check_A.c` and `check_B.c` from copies of
+`algorithmA/search13_bit2_forbid2.c` and `algorithmB/search13_dyna2_forbid2.c`.
+The copies build the lines and the table with the code of the search programs
+and then call `check_table()` (in `check/check_table.inc`) instead of starting
+the search. Only two lines are changed: the name of the log file and the call
+of the search. `check_table()` does not use `rel_code()` or the edge masks of
+the search programs. It checks the following:
+
+1. every candidate is a perfect matching of K14;
+2. the 945 candidates of each block are distinct, and the edges common to all
+   of them are the item of the block given in the paper (Lemma 3.1 for
+   algorithm A, the four stages for algorithm B); for algorithm A, all
+   135,135 candidates are distinct;
+3. every entry of the table: the entry for two candidates L and M must be 1
+   if and only if L and M share at most one edge and their relation is not
+   forbidden; the relation is computed from the cycle type of the permutation
+   LM (perfect matchings are regarded as fixed-point-free involutions; a cycle
+   of length 2k of the union of L and M gives two cycles of length k of LM);
+4. for algorithm A: for every candidate, the number of perfect matchings in
+   each relation with it is 2^7 7!/z_{2mu} (Table 1 of the paper).
+
+    cd check
+    mkdir -p ../results/check
+    python3 make_checks.py
+    gcc -O3 -march=native -fopenmp -o check_A check_A.c
+    gcc -O3 -march=native -fopenmp -o check_B7 check_B.c -DFORBID_CODES=15
+    gcc -O3 -march=native -fopenmp -o check_B9 check_B.c
+    ./check_A  > ../results/check/check_A_output.txt
+    ./check_B7 > ../results/check/check_B7_output.txt
+    ./check_B9 > ../results/check/check_B9_output.txt
+
+`check_A` checks the table of algorithm A with (4,2,1) forbidden, and
+`check_B7` and `check_B9` check the tables of algorithm B with (7) and with
+(4,2,1) forbidden. Each output must end with `result: OK`. The programs need
+about 2.5 GB (`check_A`) and 3.7 GB (`check_B7`, `check_B9`) of memory, like
+the search programs, and use all cores through OpenMP (without `-fopenmp`
+they use one core). With 2 cores, a run took about 8 minutes (`check_A`) or
+14 minutes (`check_B7`, `check_B9`), including the construction of the table.
+The programs also append their output to `check_A_log.txt` and
+`check_B_log.txt`. The environment variables `CK_FLIP` and `CK_ROWS` are only
+for testing the check itself (they change one entry of the table or check
+only some rows, and the result is then reported as `ERROR`).
 
 ## Logs of the searches
 
@@ -223,6 +273,9 @@ WSL 2 (Ubuntu 20.04)).
 | `results/nauty/k12_type4free_nauty_input_output.txt` | `python3 k12_type4free_nauty.py --input pencil01.txt` | Section 5 |
 | `results/nauty/k12_type4free_nauty_output.txt` | `python3 k12_type4free_nauty.py` | Section 5 |
 | `results/lp/delsarte_lp_output.txt` | `python3 lp/delsarte_lp.py` | Proposition 6.1 |
+| `results/check/check_A_output.txt` | `./check_A` (in `check/`) | Table 2 |
+| `results/check/check_B7_output.txt` | `./check_B7` (in `check/`) | Table 2 |
+| `results/check/check_B9_output.txt` | `./check_B9` (in `check/`) | Table 2 |
 
 In `out_A_<code>.txt` and `out_B_<code>.txt`, `<code>` is the relation code
 of the forbidden relation (0: none). Software: GCC 14.3.0; Python 3.8.10 with
@@ -241,7 +294,8 @@ to the author. The author designed Algorithm B and wrote a detailed
 specification of it, from which Gemini wrote
 `algorithmB/search13_dyna2_forbid2.c`. The author revised the programs of
 Algorithms A and B several times. The other programs and scripts
-(`estimates/`, `nauty/`, `lp/`) and this README were written with Claude.
+(`estimates/`, `nauty/`, `lp/`, `check/`) and this README were written with
+Claude.
 Several versions of both tools were used. The author ran all computations
 and checked the results as described in Section 5 of the paper.
 
