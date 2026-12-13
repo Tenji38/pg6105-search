@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "pg6105-search: programs for the paper 'Pairs of lines in a hypothetical partial geometry pg(6,10,5)'"
+authors:
+  - family-names: Watanabe
+    given-names: Nozomu
+    affiliation: University of Tsukuba
+version: "1.0"
+license: MIT
+repository-code: "https://github.com/Tenji38/pg6105-search"
