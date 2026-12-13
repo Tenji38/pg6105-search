@@ -5,9 +5,16 @@
 search13_bit2_forbid2
 search13_dyna2_forbid2
 search13_forbid61
+search13_forbid61_dump
 estimates/knuth_A_*
 estimates/knuth_B_*
-search13_forbid61_dump
+check/check_A
+check/check_B7
+check/check_B9
+
+# Programs made by check/make_checks.py from the search programs
+check/check_A.c
+check/check_B.c
 
 # Output of the programs
 # (the search programs append to these logs in the directory where they run)
@@ -15,6 +22,17 @@ search13_bit2_forbid2_log.txt
 search13_dyna2_forbid_log.txt
 estimates/out_A_*.txt
 estimates/out_B_*.txt
+check/check_A_log.txt
+check/check_B_log.txt
+
+# Logs written by the estimation programs
+# (appended at each run; the same lines are at the top of out_*.txt)
+estimates/kAt_log.txt
+estimates/knuthB_log.txt
+
+# Input file for nauty/k12_type4free_nauty.py --input
+# (written by nauty/search13_forbid61_dump in about 5 minutes; about 6 MB)
+nauty/pencil01.txt
 
 # Python
 __pycache__/
@@ -31,12 +49,3 @@ Thumbs.db
 *.swp
 *~
 .DS_Store
-
-# Logs written by the estimation programs
-estimates/kAt_log.txt
-estimates/knuthB_log.txt
-
-# Input file for nauty/k12_type4free_nauty.py --input
-# (written by nauty/search13_forbid61_dump in about 5 minutes; about 6 MB)
-nauty/pencil01.txt
-
